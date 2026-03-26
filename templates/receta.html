@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Receta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .section-card {
+            margin-bottom: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        .section-title {
+            background-color: #e9ecef;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #0a58ca;
+            border-left: 4px solid #0d6efd;
+        }
+        .form-label {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">🏥 Sistema Médico</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link text-white" href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a class="nav-link text-white" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-success text-white text-center py-3">
+                        <h3 class="mb-0">📋 Registro de Paciente y Receta Médica</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST">
+                            <!-- SECCIÓN 1: DATOS PERSONALES -->
+                            <div class="section-card">
+                                <div class="section-title">
+                                    👤 DATOS PERSONALES
+                                </div>
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label">Nombre completo *</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ingrese el nombre completo del paciente" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="edad" class="form-label">Edad (años) *</label>
+                                        <input type="number" class="form-control" id="edad" name="edad" placeholder="Ej: 35" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="peso" class="form-label">Peso (kg) *</label>
+                                        <input type="number" step="0.1" class="form-control" id="peso" name="peso" placeholder="Ej: 70.5" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento *</label>
+                                        <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="fecha_examen" class="form-label">Fecha del examen *</label>
+                                        <input type="date" class="form-control" id="fecha_examen" name="fecha_examen" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SECCIÓN 2: SIGNOS VITALES -->
+                            <div class="section-card">
+                                <div class="section-title">
+                                    ❤️ SIGNOS VITALES
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="presion_arterial" class="form-label">Presión Arterial (mmHg) *</label>
+                                        <input type="text" class="form-control" id="presion_arterial" name="presion_arterial" placeholder="Ej: 120/80" required>
+                                        <small class="text-muted">Formato: sistólica/diastólica</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="glucosa" class="form-label">Glucosa (mg/dL) *</label>
+                                        <input type="number" step="1" class="form-control" id="glucosa" name="glucosa" placeholder="Ej: 95" required>
+                                        <small class="text-muted">Valor normal: 70-100 mg/dL</small>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="temperatura" class="form-label">Temperatura (°C) *</label>
+                                        <input type="number" step="0.1" class="form-control" id="temperatura" name="temperatura" placeholder="Ej: 36.5" required>
+                                        <small class="text-muted">Valor normal: 36.1-37.2 °C</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="frecuencia_cardiaca" class="form-label">Frecuencia Cardíaca (lpm) *</label>
+                                        <input type="number" class="form-control" id="frecuencia_cardiaca" name="frecuencia_cardiaca" placeholder="Ej: 75" required>
+                                        <small class="text-muted">Latidos por minuto - Normal: 60-100 lpm</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SECCIÓN 3: DIAGNÓSTICO Y TRATAMIENTO -->
+                            <div class="section-card">
+                                <div class="section-title">
+                                    🩺 DIAGNÓSTICO Y TRATAMIENTO
+                                </div>
+                                <div class="mb-3">
+                                    <label for="diagnostico" class="form-label">Diagnóstico *</label>
+                                    <textarea class="form-control" id="diagnostico" name="diagnostico" rows="3" placeholder="Describa el diagnóstico del paciente..." required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="tratamiento" class="form-label">Tratamiento / Medicación *</label>
+                                    <textarea class="form-control" id="tratamiento" name="tratamiento" rows="3" placeholder="Indique el tratamiento recetado, dosis, frecuencia..." required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- SECCIÓN 4: COMENTARIOS ADICIONALES -->
+                            <div class="section-card">
+                                <div class="section-title">
+                                    📝 COMENTARIOS Y OBSERVACIONES
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="comentarios" name="comentarios" rows="4" placeholder="Observaciones adicionales, recomendaciones, seguimiento, alergias, notas importantes..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-success btn-lg">💾 Guardar Receta Médica</button>
+                                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">⬅️ Volver al Dashboard</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
